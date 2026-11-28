@@ -567,11 +567,11 @@ input:checked + .tactical-slider:before { transform: translateX(20px); backgroun
       </div>
     </div>
 
-    <!-- ปุ่มเพิ่มการสมัครใช้งานไปยัง HIDDIFY -->
-    <div class="btn-add-sub" id="cardAddSub" onclick="importToHiddify()">
+    <!-- ปุ่มเพิ่มการสมัครใช้งานไปยัง sing-box -->
+    <div class="btn-add-sub" id="cardAddSub" onclick="importToSingBox()">
       <div>
         <div class="add-sub-title lang-add-sub-title">เพิ่มการสมัครใช้งาน</div>
-        <div class="add-sub-desc lang-add-sub-desc">เพิ่มไปยัง HIDDIFY</div>
+        <div class="add-sub-desc lang-add-sub-desc">กดรูปบวกเพื่อทำการต่อไป</div>
       </div>
       <div class="add-icon"><i class="fas fa-plus"></i></div>
     </div>
@@ -579,12 +579,12 @@ input:checked + .tactical-slider:before { transform: translateX(20px); backgroun
     <!-- การ์ดเมื่อเชื่อมต่อแล้ว -->
     <div class="connected-live-card" id="cardConnectedLive">
       <div class="connected-live-header">
-        <span><i class="fas fa-check-circle"></i> เพิ่มไปยัง HIDDIFY แล้ว</span>
+        <span><i class="fas fa-check-circle"></i> เชื่อมต่อ sing-box สำเร็จ</span>
         <span style="font-family: 'Inter', monospace; color: var(--txt-white);" id="pingText">4ms</span>
       </div>
-      <div style="font-size: 12px; color: var(--txt-muted);" id="connectedProfileLabel">Profile: hiddify.json</div>
+      <div style="font-size: 12px; color: var(--txt-muted);" id="connectedProfileLabel">Profile: Z4SINCE.bpf</div>
       <div class="conn-btns-row">
-        <button class="btn-conn-open" onclick="openHiddifyAppDirectly()">เปิดแอป HIDDIFY</button>
+        <button class="btn-conn-open" onclick="openSingBoxAppDirectly()">เปิดแอป sing-box</button>
         <button class="btn-conn-dc" onclick="disconnectVPN()">ตัดการเชื่อมต่อ</button>
       </div>
     </div>
@@ -755,15 +755,15 @@ input:checked + .tactical-slider:before { transform: translateX(20px); backgroun
       <div style="font-size: 12px; color: var(--txt-muted);" id="manageDeviceDesc">โทรศัพท์เครื่องแรกที่เชื่อมต่อจะถูกล็อกกับคีย์นี้</div>
     </div>
 
-    <!-- ปุ่มติดตั้ง HIDDIFY -->
-    <div class="manage-box manage-action-row" onclick="openHiddifyInstallModal()" style="flex-direction: row; justify-content: space-between; align-items: center;">
+    <!-- ปุ่มติดตั้ง SING-BOX -->
+    <div class="manage-box manage-action-row" onclick="openSingBoxInstallModal()" style="flex-direction: row; justify-content: space-between; align-items: center;">
       <div style="display: flex; align-items: center; gap: 14px;">
         <div style="width: 36px; height: 36px; background: #18181b; border: 1px solid #27272a; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: #ffffff; font-size: 15px;">
           <i class="fas fa-download"></i>
         </div>
         <div>
-          <div style="font-size: 14px; font-weight: 700; color: #ffffff;" class="lang-install-hiddify">ติดตั้ง HIDDIFY</div>
-          <div style="font-size: 11.5px; color: var(--txt-muted);" class="lang-install-hiddify-desc">เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด</div>
+          <div style="font-size: 14px; font-weight: 700; color: #ffffff;" class="lang-install-singbox">ติดตั้ง SING-BOX</div>
+          <div style="font-size: 11.5px; color: var(--txt-muted);" class="lang-install-singbox-desc">เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด</div>
         </div>
       </div>
       <i class="fas fa-chevron-right" style="font-size: 12px; color: var(--txt-muted);"></i>
@@ -813,19 +813,19 @@ input:checked + .tactical-slider:before { transform: translateX(20px); backgroun
 </div>
 
 <!-- Modal เลือกมือถือ ANDROID หรือ iOS -->
-<div class="device-modal-backdrop" id="hiddifyDeviceModal" onclick="closeHiddifyInstallModal(event)">
+<div class="device-modal-backdrop" id="singboxDeviceModal" onclick="closeSingBoxInstallModal(event)">
   <div class="device-modal-card" onclick="event.stopPropagation()">
     <div class="device-modal-header">
       <div class="device-modal-title">ใช้มือถืออะไร</div>
-      <button class="device-modal-close" onclick="closeHiddifyInstallModal()"><i class="fas fa-times"></i></button>
+      <button class="device-modal-close" onclick="closeSingBoxInstallModal()"><i class="fas fa-times"></i></button>
     </div>
-    <div class="device-modal-desc">เลือกระบบปฏิบัติการของเครื่องคุณเพื่อติดตั้งแอป HIDDIFY</div>
+    <div class="device-modal-desc">เลือกระบบปฏิบัติการของเครื่องคุณเพื่อติดตั้งแอป SING-BOX</div>
     <div class="device-choice-grid">
-      <a href="https://play.google.com/store/apps/details?id=app.hiddify.com" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
+      <a href="https://play.google.com/store/apps/details?id=io.nekohasekai.sfa" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
         <i class="fab fa-android" style="color: #10b981;"></i>
         <span>ANDROID</span>
       </a>
-      <a href="https://apps.apple.com/th/app/hiddify-proxy-vpn/id6596777532?l=th" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
+      <a href="https://apps.apple.com/th/app/sing-box-mt/id6785326793?l=th" target="_blank" rel="noopener noreferrer" class="device-choice-btn">
         <i class="fab fa-apple" style="color: #ffffff;"></i>
         <span>iOS</span>
       </a>
@@ -879,7 +879,7 @@ function getDeviceInfo() {
   return { os, model };
 }
 
-// ==================== 2. ระบบเชื่อมต่อไฟล์ api/hiddify.json เข้า HIDDIFY ====================
+// ==================== 2. ระบบเชื่อมต่อ sing-box และอัปเดตหน้าหลัก/จัดการ ====================
 function updateConnectionUI(isConnected) {
   const devInfo = getDeviceInfo();
   const cardAdd = document.getElementById('cardAddSub');
@@ -898,7 +898,7 @@ function updateConnectionUI(isConnected) {
     cardLive.style.display = 'flex';
     activeBox.innerText = 'ใช้งานอยู่';
     deviceBox.innerText = devInfo.model;
-    homeSub.innerText = 'เพิ่มไฟล์ api/hiddify.json เข้า HIDDIFY แล้ว';
+    homeSub.innerText = 'กำลังทำงานผ่าน sing-box .bpf';
 
     manageBadge.innerText = 'ล็อกกับเครื่องนี้แล้ว';
     manageBadge.style.color = 'var(--color-green)';
@@ -916,33 +916,35 @@ function updateConnectionUI(isConnected) {
   }
 }
 
-function importToHiddify() {
-  localStorage.setItem('sunny_vpn_connected', 'true');
-  document.getElementById('connectedProfileLabel').innerText = 'Profile: hiddify.json';
-  updateConnectionUI(true);
-
-  const jsonUrl = window.location.origin + '/api/hiddify.json';
-  const hiddifyLink = 'hiddify://install-config?url=' + encodeURIComponent(jsonUrl) + '#Z4SINCE';
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(jsonUrl).catch(() => {});
+function importToSingBox() {
+  const userKey = localStorage.getItem('sd_saved_user_key') || '';
+  if (!userKey) {
+    alert(currentLang === 'TH' ? 'กรุณาเข้าสู่ระบบใหม่' : 'Please login again');
+    window.location.href = 'index.html';
+    return;
   }
 
-  if (navigator.vibrate) navigator.vibrate(25);
+  localStorage.setItem('sunny_vpn_connected', 'true');
+  updateConnectionUI(true);
+
+  const cleanKey = userKey.replace(/\.bpf$/i, '').trim();
+  const profileName = cleanKey + '.bpf';
+  const url = window.location.origin + '/api/singbox.bpf?key=' + encodeURIComponent(userKey);
+  const scheme = 'sing-box://import-remote-profile?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(profileName);
 
   if (/Android/i.test(navigator.userAgent)) {
-    window.location.href = hiddifyLink;
+    window.location.href = scheme;
     setTimeout(() => {
-      window.location.href = 'intent://install-config?url=' + encodeURIComponent(jsonUrl) + '#Z4SINCE#Intent;scheme=hiddify;package=app.hiddify.com;end';
-    }, 350);
+      window.location.href = 'intent://import-remote-profile?url=' + encodeURIComponent(url) + '#' + encodeURIComponent(profileName) + '#Intent;scheme=sing-box;package=io.nekohasekai.sfa;end';
+    }, 400);
   } else {
-    window.location.href = hiddifyLink;
+    window.location.href = scheme;
   }
 }
 
-function openHiddifyAppDirectly() {
+function openSingBoxAppDirectly() {
   if (navigator.vibrate) navigator.vibrate(20);
-  window.location.href = 'hiddify://';
+  window.location.href = 'sing-box://';
 }
 
 function disconnectVPN() {
@@ -952,14 +954,14 @@ function disconnectVPN() {
   }
 }
 
-function openHiddifyInstallModal() {
+function openSingBoxInstallModal() {
   if (navigator.vibrate) navigator.vibrate(20);
-  document.getElementById('hiddifyDeviceModal').classList.add('active');
+  document.getElementById('singboxDeviceModal').classList.add('active');
 }
 
-function closeHiddifyInstallModal(event) {
+function closeSingBoxInstallModal(event) {
   if (event && event.target !== event.currentTarget) return;
-  document.getElementById('hiddifyDeviceModal').classList.remove('active');
+  document.getElementById('singboxDeviceModal').classList.remove('active');
 }
 
 // ==================== 3. ระบบจำสถานะฟังก์ชัน ====================
@@ -1086,22 +1088,22 @@ let currentLang = 'TH';
 const langData = {
   TH: {
     langText: "ไทย", homeTitle: "หน้าหลัก", keyLabel: "คีย์", copy: "คัดลอก",
-    activeLabel: "เปิดใช้งาน", expireLabel: "หมดอายุ", deviceLabel: "อุปกรณ์", addSubTitle: "เพิ่มการสมัครใช้งาน", addSubDesc: "เพิ่มไปยัง HIDDIFY",
+    activeLabel: "เปิดใช้งาน", expireLabel: "หมดอายุ", deviceLabel: "อุปกรณ์", addSubTitle: "เพิ่มการสมัครใช้งาน", addSubDesc: "กดรูปบวกเพื่อทำการต่อไป",
     markerTitle: "มาร์กเกอร์", markerDesc: "ทำเครื่องหมายศัตรูทุกคนบนหน้าจอ", markerStyle: "รูปแบบเครื่องหมาย",
     aimTitle: "จุดเล็ง", aimNew: "ใหม่", aimDesc: "ย้ายจุดเล็งจากหน้าอกขึ้นไปทางหัว เลื่อนเพื่อเลือกระดับ", aimHeight: "ความสูงจุดเล็ง", aimWarn: "อาจขึ้นดาเมจที่ไม่นับ เมื่อยิงเป้าที่ยืนนิ่ง",
     autoAimTitle: "เล็งอัตโนมัติ", autoAimNew: "ใหม่", autoAimDesc: "เล็งอัตโนมัติคลัชเข้าหัวทันทีเมื่อยิงตัว",
     lagTitle: "หน่วงเป้า", lagDesc: "ตรึงศัตรูไว้ชั่วครู่ขณะยิงหรือส่องกล้อง ทำให้ยิงโดนง่ายขึ้น", lagFire: "ขณะยิง", lagScope: "ขณะส่องกล้อง",
-    manageTitle: "จัดการ", deviceThis: "อุปกรณ์นี้", installHiddify: "ติดตั้ง HIDDIFY", installHiddifyDesc: "เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด", warn1Device: "1 คีย์ต่อ 1 เครื่องเท่านั้น ห้ามเปลี่ยน",
+    manageTitle: "จัดการ", deviceThis: "อุปกรณ์นี้", installSingbox: "ติดตั้ง SING-BOX", installSingboxDesc: "เลือก ANDROID หรือ iOS เพื่อดาวน์โหลด", warn1Device: "1 คีย์ต่อ 1 เครื่องเท่านั้น ห้ามเปลี่ยน",
     community: "ชุมชน", logout: "ออกจากระบบ", navHome: "หน้าหลัก", navFeat: "ฟีเจอร์", navManage: "จัดการ", changeEff: "การเปลี่ยนแปลงจะมีผลในแมตช์ถัดไป"
   },
   EN: {
     langText: "ENG", homeTitle: "Home", keyLabel: "KEY", copy: "COPY",
-    activeLabel: "Activated", expireLabel: "Expired", deviceLabel: "Device", addSubTitle: "Add Subscription", addSubDesc: "ADD TO HIDDIFY",
+    activeLabel: "Activated", expireLabel: "Expired", deviceLabel: "Device", addSubTitle: "Add Subscription", addSubDesc: "Press plus icon to continue",
     markerTitle: "Marker", markerDesc: "Mark all enemies on screen", markerStyle: "Marker Style",
     aimTitle: "Aim Point", aimNew: "NEW", aimDesc: "Move aim point from chest to head. Slide to adjust.", aimHeight: "Aim Height", aimWarn: "May show uncounted damage on static targets.",
     autoAimTitle: "Auto Aim", autoAimNew: "NEW", autoAimDesc: "Auto aim locks onto head instantly when hitting body.",
     lagTitle: "Aim Lag", lagDesc: "Freeze enemies briefly when firing or scoping.", lagFire: "On Fire", lagScope: "On Scope",
-    manageTitle: "Manage", deviceThis: "This Device", installHiddify: "INSTALL HIDDIFY", installHiddifyDesc: "Choose ANDROID or iOS to download", warn1Device: "1 Key per 1 Device ONLY. Do not switch.",
+    manageTitle: "Manage", deviceThis: "This Device", installSingbox: "INSTALL SING-BOX", installSingboxDesc: "Choose ANDROID or iOS to download", warn1Device: "1 Key per 1 Device ONLY. Do not switch.",
     community: "Community", logout: "Logout", navHome: "Home", navFeat: "Features", navManage: "Manage", changeEff: "Changes will take effect in the next match"
   }
 };
@@ -1140,8 +1142,8 @@ function toggleLanguage() {
 
   document.querySelector('.lang-manage-title').innerText = langData[currentLang].manageTitle;
   document.querySelector('.lang-device-this').innerText = langData[currentLang].deviceThis;
-  document.querySelector('.lang-install-hiddify').innerText = langData[currentLang].installHiddify;
-  document.querySelector('.lang-install-hiddify-desc').innerText = langData[currentLang].installHiddifyDesc;
+  document.querySelector('.lang-install-singbox').innerText = langData[currentLang].installSingbox;
+  document.querySelector('.lang-install-singbox-desc').innerText = langData[currentLang].installSingboxDesc;
   document.querySelector('.lang-warn-1device').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${langData[currentLang].warn1Device}`;
   document.querySelector('.lang-community').innerText = langData[currentLang].community;
   document.querySelector('.lang-logout').innerText = langData[currentLang].logout;
