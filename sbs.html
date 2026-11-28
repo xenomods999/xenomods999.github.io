@@ -582,7 +582,7 @@ input:checked + .tactical-slider:before { transform: translateX(20px); backgroun
         <span><i class="fas fa-check-circle"></i> เพิ่มไปยัง HIDDIFY แล้ว</span>
         <span style="font-family: 'Inter', monospace; color: var(--txt-white);" id="pingText">4ms</span>
       </div>
-      <div style="font-size: 12px; color: var(--txt-muted);" id="connectedProfileLabel">Profile: Z4SINCE</div>
+      <div style="font-size: 12px; color: var(--txt-muted);" id="connectedProfileLabel">Profile: hiddify.json</div>
       <div class="conn-btns-row">
         <button class="btn-conn-open" onclick="openHiddifyAppDirectly()">เปิดแอป HIDDIFY</button>
         <button class="btn-conn-dc" onclick="disconnectVPN()">ตัดการเชื่อมต่อ</button>
@@ -879,7 +879,7 @@ function getDeviceInfo() {
   return { os, model };
 }
 
-// ==================== 2. ระบบฉีด/ส่งโปรไฟล์เข้า HIDDIFY จริง ====================
+// ==================== 2. ระบบเชื่อมต่อไฟล์ api/hiddify.json เข้า HIDDIFY ====================
 function updateConnectionUI(isConnected) {
   const devInfo = getDeviceInfo();
   const cardAdd = document.getElementById('cardAddSub');
@@ -898,7 +898,7 @@ function updateConnectionUI(isConnected) {
     cardLive.style.display = 'flex';
     activeBox.innerText = 'ใช้งานอยู่';
     deviceBox.innerText = devInfo.model;
-    homeSub.innerText = 'ส่งโปรไฟล์เข้า HIDDIFY เรียบร้อยแล้ว';
+    homeSub.innerText = 'เพิ่มไฟล์ api/hiddify.json เข้า HIDDIFY แล้ว';
 
     manageBadge.innerText = 'ล็อกกับเครื่องนี้แล้ว';
     manageBadge.style.color = 'var(--color-green)';
@@ -917,18 +917,15 @@ function updateConnectionUI(isConnected) {
 }
 
 function importToHiddify() {
-  const userKey = localStorage.getItem('sd_saved_user_key') || 'Z4SINCE-VIP-MEMBER';
-  const cleanKey = userKey.replace(/\.bpf$|\.json$/i, '').trim() || 'Z4SINCE';
-
   localStorage.setItem('sunny_vpn_connected', 'true');
-  document.getElementById('connectedProfileLabel').innerText = 'Profile: ' + cleanKey;
+  document.getElementById('connectedProfileLabel').innerText = 'Profile: hiddify.json';
   updateConnectionUI(true);
 
-  const profileUrl = window.location.origin + '/api/hiddify?key=' + encodeURIComponent(cleanKey);
-  const hiddifyLink = 'hiddify://import/' + profileUrl + '#' + encodeURIComponent(cleanKey);
+  const jsonUrl = window.location.origin + '/api/hiddify.json';
+  const hiddifyLink = 'hiddify://install-config?url=' + encodeURIComponent(jsonUrl) + '#Z4SINCE';
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(profileUrl).catch(() => {});
+    navigator.clipboard.writeText(jsonUrl).catch(() => {});
   }
 
   if (navigator.vibrate) navigator.vibrate(25);
@@ -936,7 +933,7 @@ function importToHiddify() {
   if (/Android/i.test(navigator.userAgent)) {
     window.location.href = hiddifyLink;
     setTimeout(() => {
-      window.location.href = 'intent://import/' + profileUrl + '#' + encodeURIComponent(cleanKey) + '#Intent;scheme=hiddify;package=app.hiddify.com;end';
+      window.location.href = 'intent://install-config?url=' + encodeURIComponent(jsonUrl) + '#Z4SINCE#Intent;scheme=hiddify;package=app.hiddify.com;end';
     }, 350);
   } else {
     window.location.href = hiddifyLink;
@@ -1186,4 +1183,64 @@ function copyUserKey() {
     navigator.clipboard.writeText(key);
     alert((currentLang === 'TH' ? 'คัดลอกคีย์แล้ว ' : 'Copied ') + key);
   } else {
-    prompt(currentLang === 'TH' ? 'คัดลอกรหัสคีย์' : 'Copy your
+    prompt(currentLang === 'TH' ? 'คัดลอกรหัสคีย์' : 'Copy your key', key);
+  }
+}
+
+function startCountdownTimer() {
+  function update() {
+    let expiryStr = localStorage.getItem('sunny_key_expiry');
+    if (!expiryStr) {
+      expiryStr = (Date.now() + 24 * 3600 * 1000).toString();
+      localStorage.setItem('sunny_key_expiry', expiryStr);
+    }
+
+    const diff = parseInt(expiryStr, 10) - Date.now();
+
+    if (diff <= 0) {
+      document.getElementById('keyTimerDisplay').innerText = 'หมดอายุแล้ว';
+      localStorage.removeItem('sd_saved_user_key');
+      localStorage.removeItem('sunny_key_expiry');
+      alert('คีย์ของคุณหมดอายุการใช้งานแล้ว');
+      window.location.replace('index.html');
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+
+    let t = '';
+    if (d > 0) t = `${d}วัน ${h}ชม. ${m}น.`;
+    else t = `${h}ชม. ${m}น.`;
+
+    document.getElementById('keyTimerDisplay').innerText = t;
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+function logout() {
+  if (confirm(currentLang === 'TH' ? 'ต้องการออกจากระบบหรือไม่' : 'Logout?')) {
+    localStorage.removeItem('sd_saved_user_key');
+    localStorage.removeItem('sunny_vpn_connected');
+    localStorage.removeItem('sunny_key_expiry');
+    window.location.href = 'index.html';
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const savedKey = localStorage.getItem('sd_saved_user_key') || 'Z4SINCE-VIP-MEMBER';
+  document.getElementById('displayKeyText').innerText = savedKey;
+
+  const isConn = (localStorage.getItem('sunny_vpn_connected') === 'true');
+  updateConnectionUI(isConn);
+
+  loadAllSavedFeatures();
+  startCountdownTimer();
+});
+</script>
+
+</body>
+</html>
